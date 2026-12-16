@@ -27,5 +27,23 @@ export const products: Product[] = [
     stack: ['Python', 'FastAPI (planned)', 'AI APIs (to be selected)'],
     status: 'Concept', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85',
     hostedSeparately: false
+  },
+  {
+    slug: 'knovia-flow', name: 'Knovia Flow', category: 'Workflow automation',
+    description: 'A proposed workspace for organising repeatable business processes and connected team workflows.',
+    purpose: 'Explore how clear digital workflows can reduce manual steps and make everyday processes easier to follow.',
+    features: ['Workflow planning and tracking', 'Task and process automation concepts', 'Team activity overview'],
+    stack: ['React', 'TypeScript', 'FastAPI (planned)', 'MySQL (planned)'],
+    status: 'Concept', image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=85',
+    hostedSeparately: false
+  },
+  {
+    slug: 'knovia-insight', name: 'Knovia Insight', category: 'Business intelligence',
+    description: 'A proposed analytics workspace for turning operational data into understandable reports and dashboards.',
+    purpose: 'Make key measures, trends and business information easier to explore and communicate.',
+    features: ['Interactive dashboard concepts', 'KPI and trend exploration', 'Report-ready data visualisation'],
+    stack: ['Python', 'Pandas', 'React', 'Data visualization'],
+    status: 'Concept', image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+    hostedSeparately: false
   }
 ]

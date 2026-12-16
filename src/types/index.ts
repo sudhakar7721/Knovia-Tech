@@ -4,7 +4,3 @@ export type Product = {
   features: string[]; stack: string[]; status: Status; image: string;
   demoUrl?: string; docsUrl?: string; githubUrl?: string; hostedSeparately: boolean
 }
-export type Project = {
-  slug: string; title: string; category: string; description: string;
-  status: Status; stack: string[]; image: string
-}
