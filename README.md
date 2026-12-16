@@ -103,3 +103,27 @@ Indexing and ranking are controlled by search engines and are not guaranteed.
 | White | `#FFFDF9` | Cards and surfaces |
 
 Tagline: **Innovate. Develop. Transform.**
+
+
+## Latest design updates
+
+- Updated the primary burgundy brand colour to `#520b1d`.
+- Grouped Products and Projects under the animated **Our Work** navigation dropdown.
+- Added an animated story panel to the About page.
+- Added expandable, animated feature cards to About, Services and Technologies.
+- Added Cloud & Deployment and Quality & Testing to Services.
+- Changed the Technologies page to show technology categories rather than individual framework and tool names.
+- Updated the home-page technology ribbon to show capability categories.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+To create a production build:
+
+```bash
+npm run build
+```
