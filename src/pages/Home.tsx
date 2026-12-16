@@ -1,0 +1,30 @@
+import { ArrowRight, ArrowUpRight, Code2, ChartNoAxesCombined, BrainCircuit, Sparkles, MoveUpRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import SEO from '../components/SEO'
+import SectionHeading from '../components/SectionHeading'
+import ProductCard from '../components/ProductCard'
+import ProjectCard from '../components/ProjectCard'
+import { products } from '../data/products'
+import { projects } from '../data/projects'
+import { services } from '../data/services'
+
+export default function Home() {
+  return <>
+    <SEO title="Building Digital Solutions for Tomorrow" description="Knovia Tech transforms innovative ideas into digital experiences through software development, data analytics and emerging technologies."/>
+    <section className="hero">
+      <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
+      <div className="container hero-grid">
+        <div className="hero-copy"><span className="eyebrow"><i/> INNOVATION&nbsp; / &nbsp;TECHNOLOGY&nbsp; / &nbsp;GROWTH</span><h1>Building digital<br/><em>solutions</em> for<br/>tomorrow.</h1><p>We transform innovative ideas into powerful digital experiences through software development, data analytics and emerging technologies.</p><div className="hero-actions"><Link className="button button-primary" to="/products">Explore our work <ArrowUpRight size={18}/></Link><Link className="button button-quiet" to="/contact">Start a conversation <ArrowRight size={17}/></Link></div><div className="hero-footnote"><span className="mini-mark">K.</span><span>Thoughtful technology.<br/><strong>Meaningful progress.</strong></span></div></div>
+        <div className="hero-art" aria-label="Abstract warm-toned digital design illustration"><div className="art-topline"><span>THE DIGITAL STUDIO</span><span>EST. / FUTURE</span></div><div className="art-core"><div className="core-ring ring-a"/><div className="core-ring ring-b"/><div className="core-letter">K<span>.</span></div><div className="orbit-dot dot-a"/><div className="orbit-dot dot-b"/></div><div className="art-bottom"><span>IDEAS INTO IMPACT</span><span>01 — 04</span></div><div className="art-caption">Designing what<br/><i>comes next.</i></div></div>
+      </div>
+      <div className="container hero-strip"><span>INDEPENDENT TECHNOLOGY BRAND</span><span>SOFTWARE · DATA · DIGITAL PRODUCTS</span><span>INNOVATE. DEVELOP. TRANSFORM.</span></div>
+    </section>
+    <section className="intro-section section-pad"><div className="container intro-grid"><div><span className="eyebrow">01 / WHO WE ARE</span><h2>Technology should make <em>possibility</em> practical.</h2></div><div className="intro-copy"><p>Knovia Tech is a growing technology brand focused on creating useful digital products, building software and exploring emerging technologies.</p><p>From the first sketch to a working experience, we value clarity, thoughtful engineering and continuous improvement.</p><Link className="text-link" to="/about">Discover Knovia Tech <ArrowUpRight size={16}/></Link></div></div></section>
+    <section className="section-pad services-preview"><div className="container"><SectionHeading eyebrow="02 / WHAT WE DO" title="Ideas shaped into useful technology." text="A considered mix of design, engineering and analytical thinking."/><div className="service-grid">{services.slice(0,4).map((service, i) => <article className="service-tile" key={service.title}><span className="service-index">0{i+1}</span><service.icon size={26} strokeWidth={1.5}/><h3>{service.title}</h3><p>{service.description}</p><span className="tile-line"/></article>)}</div><Link className="text-link section-link" to="/services">Explore all services <ArrowUpRight size={16}/></Link></div></section>
+    <section className="section-pad products-preview"><div className="container"><div className="section-row"><SectionHeading eyebrow="03 / OUR PRODUCTS" title="A growing ecosystem of ideas." text="Discover the product concepts and digital experiences taking shape under the Knovia Tech name."/><Link className="button button-outline" to="/products">All products <ArrowUpRight size={17}/></Link></div><div className="product-grid">{products.map(product => <ProductCard key={product.slug} product={product}/>)}</div></div></section>
+    <section className="dark-band"><div className="container dark-band-grid"><div><span className="eyebrow">04 / OUR APPROACH</span><h2>Curious by nature.<br/><em>Precise by design.</em></h2></div><div className="dark-band-copy"><p>We believe the best digital work balances ambition with usefulness. Our approach starts with understanding the problem, then shaping a clear and maintainable solution.</p><Link className="button button-cream" to="/about">Our philosophy <ArrowUpRight size={17}/></Link></div><div className="band-stamp"><Sparkles size={22}/><span>BUILT ON<br/>CURIOSITY</span></div></div></section>
+    <section className="section-pad project-preview"><div className="container"><div className="section-row"><SectionHeading eyebrow="05 / SELECTED PROJECTS" title="Work in progress. Ideas in motion." text="A look at selected project explorations and development work."/><Link className="text-link" to="/projects">View project archive <ArrowUpRight size={16}/></Link></div><div className="project-grid">{projects.map(project => <ProjectCard key={project.slug} project={project}/>)}</div></div></section>
+    <section className="tech-ribbon"><div className="container ribbon-inner"><span className="eyebrow">TOOLS WE WORK WITH</span><div><b>React</b><b>TypeScript</b><b>Python</b><b>FastAPI</b><b>MySQL</b><b>Vite</b><b>GitHub</b></div><Link to="/technologies" aria-label="View technologies"><MoveUpRight/></Link></div></section>
+    <section className="cta-section"><div className="container cta-inner"><span className="eyebrow">HAVE AN IDEA?</span><h2>Let's make something<br/><em>meaningful.</em></h2><p>Have a project, a question or an idea you'd like to explore? We'd love to hear from you.</p><Link className="button button-primary" to="/contact">Get in touch <ArrowUpRight size={18}/></Link><span className="cta-watermark">K.</span></div></section>
+  </>
+}
