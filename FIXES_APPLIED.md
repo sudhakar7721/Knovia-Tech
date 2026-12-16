@@ -1,19 +1,21 @@
-# Knovia Tech — Maintenance Notes
+# Knovia Tech — update notes
 
-This archive preserves the existing pages, routes, content data, components, styling, and interactions.
+## Latest visual and interaction update
 
-## Corrections made
-
-- Fixed contact-form `mailto:` body encoding so names, email addresses, line breaks, and message text containing special characters are encoded safely and consistently.
-- Added an explicit navigation target and `aria-controls` relationship to the responsive menu button.
-- Ensure the desktop contact navigation link also closes the mobile navigation menu after activation.
-- Consolidated the Lucide icon imports on the product detail page.
-
-## Validation
-
-- All TypeScript and TSX source files passed a syntax/transpile check.
-- A full production build could not be run in this environment because npm dependency installation did not complete; run `npm install` and `npm run build` locally before deployment.
+- Feature cards now behave as a single-open accordion across the site: opening one card closes any other open feature card.
+- The selected feature card has a slim animated highlight that travels around its fixed rectangular border; the card itself does not rotate.
+- Section watermarks have been made slightly more visible while retaining a light, low-contrast treatment.
+- Section and page eyebrow headings now use a refined framed treatment with a subtle animated border accent and passing light glint.
+- Reduced-motion preferences are respected for the new animations.
 
 ## Existing project features
 
-All original routes, pages, product/project/service data, responsive styles, SEO component, and interactive feature cards are retained.
+The existing routes, pages, content, product and project cards, filters, contact form, navigation, SEO components, responsive layout, and existing styling have been retained.
+
+## Build and run
+
+```bash
+npm install
+npm run build
+npm run dev
+```
