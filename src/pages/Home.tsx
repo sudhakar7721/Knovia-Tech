@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Code2, ChartNoAxesCombined, BrainCircuit, Sparkles, MoveUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Sparkles, MoveUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
