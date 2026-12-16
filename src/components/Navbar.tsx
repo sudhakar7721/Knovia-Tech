@@ -18,7 +18,7 @@ export default function Navbar() {
     <div className="nav-wrap container">
       <Brand />
       <nav className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Main navigation">
-        {links.map(([label, path]) => <NavLink key={path} to={path} end onClick={closeMenu} className={({ isActive }) => isActive ? 'active' : ''}>{label}</NavLink>)}
+        {links.map(([label, path]) => <NavLink key={path} to={path} onClick={closeMenu} className={({ isActive }) => isActive ? 'active' : ''}>{label}</NavLink>)}
         <Link className="mobile-contact" to="/contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={16}/></Link>
       </nav>
       <Link className="nav-cta" to="/contact">Let's talk <ArrowUpRight size={16}/></Link>

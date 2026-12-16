@@ -127,3 +127,15 @@ To create a production build:
 ```bash
 npm run build
 ```
+
+## Latest visual and product updates
+
+- Added subtle, project-related line-art watermarks on the right side of the Home, About, Products, Services, Careers and Technologies modules. These are decorative SVG icon treatments built with Lucide; no large section photographs were added.
+- Kept the existing warm, light brand palette and section backgrounds.
+- Changed the main navigation item from the Our Work dropdown to a direct Products link. The existing Projects page and route remain in the project.
+- Added two product concepts: Knovia Flow and Knovia Insight. Existing product entries remain unchanged.
+- Limited the Services directory to its first six service cards, as requested.
+- Updated About section labels to “THE PRESENT” and “OUR FOUNDATION”.
+- Added a subtle rotating outline to expanded feature cards and a rounded selected state to the active navigation link.
+
+Run locally with `npm install` followed by `npm run dev`. The product card thumbnails continue to use the existing remote image approach; the new section watermarks do not depend on remote images.

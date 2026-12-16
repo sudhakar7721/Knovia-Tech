@@ -1,7 +1,8 @@
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
-import { Code2, Database, Braces, BrainCircuit, Wrench, Cloud } from 'lucide-react'
+import { Code2, Database, Braces, BrainCircuit, Wrench, Cloud, Cpu } from 'lucide-react'
 import FeatureCard from '../components/FeatureCard'
+import SectionWatermark from '../components/SectionWatermark'
 
 const groups = [
   {title:'Frontend',icon:Code2,description:'The presentation layer that shapes the interface and user experience.',details:'Frontend technology focuses on responsive layouts, accessible components, navigation and the interactions people use directly.'},
@@ -12,5 +13,5 @@ const groups = [
   {title:'Cloud & Deployment',icon:Cloud,description:'Publishing and operating digital applications.',details:'Cloud and deployment services help make applications available, manage environments and support updates after release.'}
 ]
 export default function Technologies() {
-  return <><SEO title="Technologies" description="Explore the technology categories used across Knovia Tech projects." path="/technologies"/><section className="page-hero compact"><div className="container"><span className="eyebrow">OUR TOOLKIT</span><h1>Built with the<br/><em>right tools.</em></h1><p>A practical technology foundation chosen for maintainability, flexibility and a strong developer experience.</p></div></section><section className="section-pad"><div className="container"><SectionHeading eyebrow="TECHNOLOGY LANDSCAPE" title="The types behind the work." text="Explore the role each technology category plays in creating and delivering digital solutions."/><div className="feature-grid tech-feature-grid">{groups.map(({title,icon,description,details},i)=><FeatureCard key={title} index={i+1} icon={icon} title={title} description={description} details={details}/>)}</div></div></section></>
+  return <><SEO title="Technologies" description="Explore the technology categories used across Knovia Tech projects." path="/technologies"/><section className="page-hero compact"><div className="container"><SectionWatermark icon={Cpu} label="TOOLS / SYSTEMS / IDEAS"/><span className="eyebrow">OUR TOOLKIT</span><h1>Built with the<br/><em>right tools.</em></h1><p>A practical technology foundation chosen for maintainability, flexibility and a strong developer experience.</p></div></section><section className="section-pad watermark-section"><SectionWatermark icon={Braces} label="ENGINEERED WITH INTENTION"/><div className="container"><SectionHeading eyebrow="TECHNOLOGY LANDSCAPE" title="The types behind the work." text="Explore the role each technology category plays in creating and delivering digital solutions."/><div className="feature-grid tech-feature-grid">{groups.map(({title,icon,description,details},i)=><FeatureCard key={title} index={i+1} icon={icon} title={title} description={description} details={details}/>)}</div></div></section></>
 }
