@@ -1,10 +1,9 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight, Check, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check, ExternalLink, PackageOpen } from 'lucide-react'
 import SEO from '../components/SEO'
 import { products } from '../data/products'
 import NotFound from './NotFound'
 import SectionWatermark from '../components/SectionWatermark'
-import { PackageOpen } from 'lucide-react'
 
 export default function ProductDetails() {
   const { slug } = useParams()
