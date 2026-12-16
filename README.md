@@ -1,151 +1,131 @@
-# KNOVIA TECH — Official Website
+# Knovia Tech — Full Project
 
-A responsive React + TypeScript + Vite company website using the selected warm cream, sage and deep burgundy brand palette.
+This package contains the complete existing Knovia Tech website and API. Existing pages, animations, product content, navigation, contact form, admin enquiry dashboard, and styling are retained.
 
-## Included
-- Home, About, Products, Product detail, Services, Technologies, Careers and Contact pages
-- Responsive navigation and mobile menu
-- Product cards with category/search filters
-- Editable product and service data
-- Contact form validation (opens the visitor's email application; no data is stored)
-- Page titles, descriptions, canonical URL handling, Open Graph metadata
-- Favicon, robots.txt and sitemap.xml
-- Custom 404 page
-- Reduced-motion support and semantic labels
+## Project structure
 
-## Requirements
-- Node.js 20.19+ or 22.12+
-- npm
+- `frontend/` — React + TypeScript + Vite
+- `backend/` — Python Flask API
+- `backend/database/` — MySQL schema and seed data
+- `docker-compose.yml` — optional local MySQL 8 service
 
-## Run on Windows PowerShell
+## Windows quick start
+
+### 1. Start MySQL
+
+From the project root (the folder containing `docker-compose.yml`):
 
 ```powershell
-# 1. Extract the ZIP and enter the project folder
-cd .\knovia-tech
+docker compose up -d
+```
 
-# 2. Install dependencies
+Wait until the MySQL container is healthy before continuing. Docker Desktop must be installed and running.
+
+If you use a separately installed MySQL server, first run `backend/database/setup_mysql_user.sql` in MySQL Workbench as `root` (replace its example password in both places), then set the same password in `backend/.env`. The script grants the app account access only to `knovia_tech`.
+
+### 2. Configure and start the backend
+
+Open Terminal 1:
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Open `backend/.env`. For the included Docker MySQL, keep these values matched to `docker-compose.yml`:
+
+```dotenv
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=knovia
+DB_PASSWORD=change-me
+DB_NAME=knovia_tech
+CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+```
+
+Change `SECRET_KEY` to a private random value before deploying publicly. Then initialize the database and seed products:
+
+```powershell
+python -m scripts.init_db
+```
+
+Create the admin account once (the command prompts for the password twice):
+
+```powershell
+python -m scripts.create_admin --username admin --email knoviatech@gmail.com
+```
+
+Start Flask:
+
+```powershell
+python run.py
+```
+
+Keep this terminal open. Check the database-backed health endpoint at:
+
+`http://127.0.0.1:5000/api/health`
+
+It should return `{"status":"ok"}`. If it returns an error, verify MySQL is running and the `DB_*` values in `backend/.env` match. For an existing MySQL installation, the `knovia` user and database must be provisioned first with `backend/database/setup_mysql_user.sql`.
+
+### 3. Start the frontend
+
+Open Terminal 2 in the project root:
+
+```powershell
+cd frontend
 npm install
-
-# 3. Start the development server
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally http://localhost:5173).
+Open the exact Vite URL printed in the terminal, normally:
+
+`http://localhost:5173`
+
+The frontend sends `/api/*` requests through Vite's proxy to Flask at `http://127.0.0.1:5000`. Keep both terminals running.
+
+## Registration and admin login
+
+- Public registration: `http://localhost:5173/register`
+- Login: `http://localhost:5173/login`
+- Admin dashboard: `http://localhost:5173/admin`
+
+The admin account created with `create_admin` already occupies its username and email. Do not try to register a second account using `admin` or `knoviatech@gmail.com`; that should be rejected as a duplicate. Log in with the admin credentials instead. For a public test account, register with a different username and email address.
+
+Passwords must be 8–128 characters and must not equal the username or email. Registration is limited to 10 attempts per hour per client IP.
+
+## Available API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Confirms Flask and MySQL connectivity |
+| POST | `/api/auth/register` | Create a public user |
+| POST | `/api/auth/login` | Sign in |
+| POST | `/api/auth/logout` | Sign out |
+| GET | `/api/auth/me` | Current signed-in user |
+| POST | `/api/auth/change-password` | Change password |
+| GET | `/api/products` | Published product list from MySQL |
+| GET | `/api/products/<slug>` | Product details |
+| POST | `/api/contact` | Save a website enquiry |
+| GET | `/api/admin/enquiries` | Admin-only enquiry list |
+| PATCH | `/api/admin/enquiries/<id>` | Admin-only enquiry status update |
+
+## Run backend tests
+
+From `backend/` with the virtual environment activated:
+
+```powershell
+python -m pytest
+```
 
 ## Production build
 
-```powershell
-npm run build
-npm run preview
-```
-
-The production output is created in `dist/`.
-
-## Customize before publishing
-
-1. `src/data/products.ts` — product names, descriptions, features, status, image URLs, demo/docs/GitHub links.
-3. `src/data/services.ts` — service descriptions.
-4. `src/pages/Technologies.tsx` — technologies actually used.
-5. `src/components/Footer.tsx` — replace placeholder social links with official profiles.
-6. `index.html` — update the Open Graph image and company metadata if needed.
-7. `public/robots.txt` and `public/sitemap.xml` — replace `www.knoviatech.com` if your final domain differs.
-8. Replace sample Unsplash image URLs with approved company screenshots and optimized assets.
-
-## Contact form behavior
-The contact form validates fields in the browser and opens a prefilled `mailto:` message to `knoviatech@gmail.com`. It does **not** send mail itself or store enquiries. For a true hosted form, add a trusted form service or a backend endpoint with server-side validation, spam protection and rate limiting. Never place private API keys in frontend code.
-
-## Environment configuration
-
-Copy `.env.example` to `.env.local` if you want to configure the public site URL:
+From `frontend/`:
 
 ```powershell
-Copy-Item .env.example .env.local
-```
-
-Set `VITE_SITE_URL` to the final public origin, e.g. `https://www.knoviatech.com`. Vite exposes variables prefixed with `VITE_` to browser code; never put secrets in them.
-
-## Deploy to Vercel
-
-1. Create a GitHub repository and push this project.
-2. In Vercel, choose **Add New → Project** and import the repository.
-3. Framework preset: Vite. Build command: `npm run build`. Output directory: `dist`.
-4. Add `VITE_SITE_URL` in Vercel project environment variables using your final domain.
-5. Deploy, then connect your custom domain under **Settings → Domains**.
-6. Update sitemap and robots URLs to match the domain, redeploy, and enable HTTPS.
-
-For client-side routes, Vercel's Vite integration generally handles SPA fallback. If your hosting provider does not, configure all app routes to rewrite to `/index.html`.
-
-## Google Search Console
-1. Verify the domain or URL prefix in Google Search Console.
-2. Submit `https://YOUR-DOMAIN/sitemap.xml`.
-3. Inspect key URLs and monitor indexing and Core Web Vitals.
-
-Indexing and ranking are controlled by search engines and are not guaranteed.
-
-## Security and production notes
-- This first version is frontend-only; no login, backend, database or server-side form storage is included.
-- Browser-side validation improves usability but is not a security boundary.
-- HTTPS should be enabled by the hosting provider.
-- If a backend is added, validate all inputs server-side, use parameterized queries/ORM, hash passwords using a modern password hashing algorithm, enforce authorization, rate-limit public endpoints and protect secrets in server-side environment variables.
-- Sample product/project entries are clearly marked as concepts or in development. Update statuses and claims to reflect actual delivery before launch.
-- External images are sample Unsplash URLs. For production, use licensed/owned optimized images and provide suitable alt text.
-- Review legal pages, privacy requirements, social URLs and company details before public launch.
-
-## Design palette
-
-| Token | Hex | Use |
-|---|---|---|
-| Warm Cream Beige | `#E8D2B5` | Hero and brand background |
-| Muted Sage Grey | `#A5A79B` | Supporting accent |
-| Deep Burgundy | `#590907` | Brand, headings and primary actions |
-| Warm Paper | `#F8F5EF` | Page background |
-| White | `#FFFDF9` | Cards and surfaces |
-
-Tagline: **Innovate. Develop. Transform.**
-
-
-## Latest design updates
-
-- Updated the primary burgundy brand colour to `#520b1d`.
-- Grouped Products and Projects under the animated **Our Work** navigation dropdown.
-- Added an animated story panel to the About page.
-- Added expandable, animated feature cards to About, Services and Technologies.
-- Added Cloud & Deployment and Quality & Testing to Services.
-- Changed the Technologies page to show technology categories rather than individual framework and tool names.
-- Updated the home-page technology ribbon to show capability categories.
-
-## Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-To create a production build:
-
-```bash
 npm run build
 ```
 
-## Latest visual and product updates
-
-- Added subtle, project-related line-art watermarks on the right side of the Home, About, Products, Services, Careers and Technologies modules. These are decorative SVG icon treatments built with Lucide; no large section photographs were added.
-- Kept the existing warm, light brand palette and section backgrounds.
-- Changed the main navigation item from the Our Work dropdown to a direct Products link. The existing Projects page and route remain in the project.
-- Added two product concepts: Knovia Flow and Knovia Insight. Existing product entries remain unchanged.
-- Limited the Services directory to its first six service cards, as requested.
-- Updated About section labels to “THE PRESENT” and “OUR FOUNDATION”.
-- Added a subtle rotating outline to expanded feature cards and a rounded selected state to the active navigation link.
-
-Run locally with `npm install` followed by `npm run dev`. The product card thumbnails continue to use the existing remote image approach; the new section watermarks do not depend on remote images.
-
-
-## Latest changes (v2)
-
-- Added the Knovia Tech orbital emblem as the brand logo (header, footer, login, favicon). The emblem and wordmark share one centre line.
-- Removed the Projects section, page and data; `/projects` now redirects to Products.
-- Login page shows only the form (Username → Password → Login) with a Register link; `/register` has Username, Email, Password, Confirm. The footer is hidden on both pages. Both forms are front-end only and send/store nothing — connect your auth provider in `src/pages/Login.tsx`.
-- Watermarks keep their artwork and gain animation: rotating orbits with comets, a shine sweeping across the icon, blinking icon, twinkling sparks and a breathing glow.
-- Navigation: staggered entrance, gliding hover pill, drawing underline, header condenses on scroll, staggered mobile menu.
-- New scroll experience: styled scrollbar, animated top progress beam, and a back-to-top button with a live progress ring.
-- All motion respects `prefers-reduced-motion`.
+Then follow `backend/README.md` for running Flask with Waitress/Gunicorn behind HTTPS. Set `APP_ENV=production`, a strong `SECRET_KEY`, and `COOKIE_SECURE=true`. Never publish the development MySQL password or development secret key.

@@ -9,6 +9,7 @@ import Technologies from './pages/Technologies'
 import Careers from './pages/Careers'
 import Contact from './pages/Contact'
 import Login from './pages/Login'
+import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
     <Route path="careers" element={<Careers/>}/>
     <Route path="contact" element={<Contact/>}/>
     <Route path="login" element={<Login/>}/>
+    <Route path="admin" element={<Admin/>}/>
     <Route path="register" element={<Login mode="register"/>}/>
     <Route path="*" element={<NotFound/>}/>
   </Route></Routes>

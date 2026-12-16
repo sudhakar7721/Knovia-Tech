@@ -1,0 +1,16 @@
+# Optional: a local MySQL 8 for development.   docker compose up -d
+# Matches backend/.env.example (DB_USER=knovia, DB_PASSWORD=change-me, DB_NAME=knovia_tech).
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root-change-me
+      MYSQL_DATABASE: knovia_tech
+      MYSQL_USER: knovia
+      MYSQL_PASSWORD: change-me
+    ports: ["127.0.0.1:3306:3306"]
+    volumes: ["knovia_mysql:/var/lib/mysql"]
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+volumes:
+  knovia_mysql:

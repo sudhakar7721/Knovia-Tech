@@ -1,21 +1,22 @@
-# Knovia Tech — update notes
+# Knovia Tech project review and fixes
 
-## Latest visual and interaction update
+This update preserves the existing React pages, components, styles, animations, API routes, authentication, admin enquiry dashboard, database schema, and seed data.
 
-- Feature cards now behave as a single-open accordion across the site: opening one card closes any other open feature card.
-- The selected feature card has a slim animated highlight that travels around its fixed rectangular border; the card itself does not rotate.
-- Section watermarks have been made slightly more visible while retaining a light, low-contrast treatment.
-- Section and page eyebrow headings now use a refined framed treatment with a subtle animated border accent and passing light glint.
-- Reduced-motion preferences are respected for the new animations.
+## Improvements made
 
-## Existing project features
+- Added `backend/database/setup_mysql_user.sql` for safely provisioning the `knovia_tech` database and the `knovia@localhost` application account from MySQL Workbench as a MySQL administrator.
+- Removed the need for the application account to have global `CREATE` privileges. The app account now needs privileges only on `knovia_tech.*`.
+- Updated `backend/scripts/init_db.py` to create tables and seed data only after the database exists, and to display a more actionable connection/setup error.
+- Updated backend and root setup instructions to explain the separate MySQL administrator step.
+- Added Windows PowerShell troubleshooting for stale `DB_PASSWORD` environment variables and clarified that secrets must stay in the local `.env` file.
+- Corrected frontend README instructions and its outdated statement that login/register are front-end-only.
 
-The existing routes, pages, content, product and project cards, filters, contact form, navigation, SEO components, responsive layout, and existing styling have been retained.
+## Validation performed in this environment
 
-## Build and run
+- Python source syntax compilation: passed (`python -m compileall`).
+- `package.json` and `package-lock.json` JSON/metadata consistency: passed.
+- Full Python test suite: not run because Flask and the backend dependencies are not installed in this environment, and package installation could not reach the network.
+- Frontend production build: not run because npm dependencies could not be installed in this environment.
+- MySQL connection: cannot be tested here because this environment does not have access to the user's local MySQL server or `.env` credentials.
 
-```bash
-npm install
-npm run build
-npm run dev
-```
+Run the backend tests and frontend build locally after installing dependencies, then test `/api/health` against your own MySQL server.

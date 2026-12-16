@@ -3,9 +3,10 @@ import SectionHeading from '../components/SectionHeading'
 import ProductCard from '../components/ProductCard'
 import SectionWatermark from '../components/SectionWatermark'
 import { Boxes, PackageOpen } from 'lucide-react'
-import { products } from '../data/products'
+import { useProducts } from '../hooks/useProducts'
 
 export default function Products() {
+  const { products } = useProducts()
   return <>
     <SEO title="Products" description="Explore digital product concepts and applications from Knovia Tech." path="/products"/>
     <section className="page-hero compact"><div className="container">
