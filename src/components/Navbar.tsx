@@ -10,7 +10,8 @@ const links = [
   ['Careers', '/careers']
 ]
 export default function Navbar() {
-  const { pathname } = useLocation()\n  const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+const [open, setOpen] = useState(false)
   const [workOpen, setWorkOpen] = useState(false)
   const closeMenu = () => { setOpen(false); setWorkOpen(false) }
   return <header className="site-header">
