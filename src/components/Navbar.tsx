@@ -1,15 +1,10 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { Menu, X, ArrowUpRight, LogIn } from 'lucide-react'
 import Brand from './Brand'
+import { explore, connect } from '../data/navigation'
 
-const links = [
-  ['About', '/about'],
-  ['Products', '/products'],
-  ['Services', '/services'],
-  ['Technologies', '/technologies'],
-  ['Careers', '/careers']
-]
+const links = [...explore, connect[0]]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -22,6 +17,7 @@ export default function Navbar() {
         <Link className="mobile-contact" to="/contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={16}/></Link>
       </nav>
       <Link className="nav-cta" to="/contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={16}/></Link>
+      <NavLink className="nav-login" to="/login" onClick={closeMenu}><LogIn size={15}/> Sign in</NavLink>
       <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
     </div>
   </header>

@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useState, type CSSProperties } from 'react'
 import { ArrowUpRight, Check, ChevronDown, type LucideIcon } from 'lucide-react'
 
 type FeatureCardProps = {
@@ -31,6 +31,10 @@ export default function FeatureCard({ index, title, description, details, icon: 
   }
   return (
     <article className={`feature-card ${expanded ? 'is-expanded' : ''} ${className}`}>
+      <span className="star-field" aria-hidden="true">
+        {Array.from({ length: 24 }, (_, i) => <i key={i} className="trail-star" style={{ '--n': i % 12, '--head': Math.floor(i / 12) } as CSSProperties}/>)}
+        {[1, 2, 3, 4, 5].map(i => <b key={i} className={`sparkle sparkle-${i}`}>✦</b>)}
+      </span>
       <button className="feature-card-trigger" type="button" aria-expanded={expanded} onClick={toggleExpanded}>
         <span className="feature-index">0{index}</span>
         <span className="feature-icon"><Icon size={25} strokeWidth={1.6}/></span>
