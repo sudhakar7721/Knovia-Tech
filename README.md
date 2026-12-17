@@ -21,7 +21,7 @@ docker compose up -d
 
 Wait until the MySQL container is healthy before continuing. Docker Desktop must be installed and running.
 
-If you use a separately installed MySQL server, edit `backend/.env` to match that server instead.
+If you use a separately installed MySQL server, first run `backend/database/setup_mysql_user.sql` in MySQL Workbench as `root` (replace its example password in both places), then set the same password in `backend/.env`. The script grants the app account access only to `knovia_tech`.
 
 ### 2. Configure and start the backend
 
@@ -68,7 +68,7 @@ Keep this terminal open. Check the database-backed health endpoint at:
 
 `http://127.0.0.1:5000/api/health`
 
-It should return `{"status":"ok"}`. If it returns an error, verify MySQL is running and the `DB_*` values in `backend/.env` match.
+It should return `{"status":"ok"}`. If it returns an error, verify MySQL is running and the `DB_*` values in `backend/.env` match. For an existing MySQL installation, the `knovia` user and database must be provisioned first with `backend/database/setup_mysql_user.sql`.
 
 ### 3. Start the frontend
 

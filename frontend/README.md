@@ -24,8 +24,8 @@ This frontend talks to the Python (Flask) + MySQL API in the folder `knovia-tech
 ## Run on Windows PowerShell
 
 ```powershell
-# 1. Extract the ZIP and enter the project folder
-cd .\knovia-tech
+# 1. From the project root, enter the frontend folder
+cd frontend
 
 # 2. Install dependencies
 npm install
@@ -149,7 +149,7 @@ Run locally with `npm install` followed by `npm run dev`. The product card thumb
 
 - Added the Knovia Tech orbital emblem as the brand logo (header, footer, login, favicon). The emblem and wordmark share one centre line.
 - Removed the Projects section, page and data; `/projects` now redirects to Products.
-- Login page shows only the form (Username → Password → Login) with a Register link; `/register` has Username, Email, Password, Confirm. The footer is hidden on both pages. Both forms are front-end only and send/store nothing — connect your auth provider in `src/pages/Login.tsx`.
+- Login page shows only the form (Username → Password → Login) with a Register link; `/register` has Username, Email, Password, Confirm. The footer is hidden on both pages. Both forms connect to the Flask authentication API through `src/context/AuthContext.tsx` and `src/lib/api.ts`.
 - Watermarks keep their artwork and gain animation: rotating orbits with comets, a shine sweeping across the icon, blinking icon, twinkling sparks and a breathing glow.
 - Navigation: staggered entrance, gliding hover pill, drawing underline, header condenses on scroll, staggered mobile menu.
 - New scroll experience: styled scrollbar, animated top progress beam, and a back-to-top button with a live progress ring.

@@ -1,12 +1,13 @@
-"""Create the MySQL database, tables and sample data.
+"""Create the MySQL tables and optional sample data in an existing database.
 
-    python -m scripts.init_db            # create database + tables + seed products
+    python -m scripts.init_db            # create tables + seed products
     python -m scripts.init_db --no-seed  # tables only
+
+Create the database and app account first with database/setup_mysql_user.sql.
 
 Safe to run repeatedly (tables use IF NOT EXISTS, seed rows are upserted by slug).
 """
 import argparse
-import re
 import sys
 from pathlib import Path
 
@@ -64,19 +65,20 @@ def main() -> int:
     parser.add_argument("--no-seed", action="store_true", help="do not insert the sample products")
     args = parser.parse_args()
     cfg = {k: getattr(Config, k) for k in dir(Config) if k.isupper()}
-    if not re.fullmatch(r"[A-Za-z0-9_]{1,64}", cfg["DB_NAME"]):
-        print("DB_NAME may only contain letters, numbers and underscores.", file=sys.stderr)
-        return 1
+    # The application account should have privileges only on its own database.
+    # Create the database and grant this account access once using database/setup_mysql_user.sql
+    # in MySQL Workbench as root (or another MySQL administrator).
     try:
-        server = mysql_connect(cfg, with_database=False)
+        conn = mysql_connect(cfg)
     except Exception as exc:
-        print(f"Could not connect to MySQL at {cfg['DB_HOST']}:{cfg['DB_PORT']} as {cfg['DB_USER']}: {exc}", file=sys.stderr)
+        print(
+            f"Could not connect to database '{cfg['DB_NAME']}' at "
+            f"{cfg['DB_HOST']}:{cfg['DB_PORT']} as '{cfg['DB_USER']}'. "
+            "Check backend/.env and run database/setup_mysql_user.sql in MySQL Workbench "
+            f"as an administrator if the database/user has not been created. Details: {exc}",
+            file=sys.stderr,
+        )
         return 1
-    with server.cursor() as cur:
-        cur.execute(f"CREATE DATABASE IF NOT EXISTS `{cfg['DB_NAME']}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci")
-    server.close()
-
-    conn = mysql_connect(cfg)
     try:
         print(f"schema.sql: {run_file(conn, SQL_DIR / 'schema.sql')} statements")
         if not args.no_seed:

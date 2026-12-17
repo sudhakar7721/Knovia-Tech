@@ -1,20 +1,19 @@
 # Knovia Tech - Backend (Python Flask + MySQL)
 
-**1. MySQL** — use any MySQL 8 / MariaDB 10.5+ server, or `docker compose up -d` (run in the project root, see `docker-compose.yml`) for a local one.
-If you installed MySQL yourself, create a user once (as root):
-```sql
-CREATE USER 'knovia'@'localhost' IDENTIFIED BY 'change-me';
-GRANT ALL PRIVILEGES ON knovia_tech.* TO 'knovia'@'localhost';
-GRANT CREATE ON *.* TO 'knovia'@'localhost';   -- only needed so init_db.py can create the database; revoke afterwards if you like
-```
+**1. MySQL** — use MySQL 8 / MariaDB 10.5+ or the optional Docker service in the project root.
+
+For an existing local MySQL installation, open `database/setup_mysql_user.sql` in MySQL Workbench while connected as `root`. Replace `REPLACE_WITH_A_NEW_STRONG_PASSWORD` in both places with the same new password, then execute the script. This creates `knovia_tech` and grants the `knovia` application account access only to that database. Do not grant global `CREATE` privileges to the application account.
+
+For Docker, run `docker compose up -d` from the project root; its database and application account are created automatically using the development credentials shown in `backend/.env.example`.
+
 
 **2. Run the API** (Python 3.10+) — in PowerShell, from this folder:
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-Copy-Item .env.example .env        # then edit DB_PASSWORD and SECRET_KEY
-python -m scripts.init_db          # creates database, tables and sample products
+Copy-Item .env.example .env        # then set DB_PASSWORD to the password configured above
+python -m scripts.init_db          # creates tables and sample products in the existing database
 python -m scripts.create_admin --username admin --email you@example.com
 python run.py                      # API on http://127.0.0.1:5000
 ```
@@ -39,3 +38,12 @@ python run.py                      # API on http://127.0.0.1:5000
 
 Edit products directly in MySQL (`products`, `product_features`, `product_stack`; set `is_published = 0` to hide one). Re-running `seed.sql` resets the five sample products to the values in that file.
 
+
+
+### MySQL connection troubleshooting (Windows PowerShell)
+
+- `backend/.env` must be located inside the `backend` folder, beside `run.py`.
+- `DB_PASSWORD` must exactly match the password set for `knovia` in MySQL Workbench. Never paste the password into chat or commit `.env`.
+- If a diagnostic prints a password length of `9`, that may be the default `change-me` value rather than the value you intended. `python-dotenv` does not overwrite an existing Windows environment variable by default. To remove a stale variable from the current PowerShell window without displaying it, run `Remove-Item Env:DB_PASSWORD -ErrorAction SilentlyContinue`, then rerun the test.
+- Check only whether the password is loaded; do not print its value: `python -c "from app.config import Config; print('DB user:', Config.DB_USER); print('Password loaded:', bool(Config.DB_PASSWORD)); print('Password length:', len(Config.DB_PASSWORD))"`.
+- The MySQL account must match the host in the setup SQL (`'knovia'@'localhost'`). If Workbench shows a different Host, adjust the account in the setup SQL to that exact host and keep `DB_HOST` consistent with your MySQL installation.
