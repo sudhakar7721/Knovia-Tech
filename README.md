@@ -3,10 +3,10 @@
 A responsive React + TypeScript + Vite company website using the selected warm cream, sage and deep burgundy brand palette.
 
 ## Included
-- Home, About, Products, Product detail, Projects, Services, Technologies, Careers and Contact pages
+- Home, About, Products, Product detail, Services, Technologies, Careers and Contact pages
 - Responsive navigation and mobile menu
-- Product cards and project category/search filters
-- Editable product, project and service data
+- Product cards with category/search filters
+- Editable product and service data
 - Contact form validation (opens the visitor's email application; no data is stored)
 - Page titles, descriptions, canonical URL handling, Open Graph metadata
 - Favicon, robots.txt and sitemap.xml
@@ -44,7 +44,6 @@ The production output is created in `dist/`.
 ## Customize before publishing
 
 1. `src/data/products.ts` — product names, descriptions, features, status, image URLs, demo/docs/GitHub links.
-2. `src/data/projects.ts` — project details and screenshots.
 3. `src/data/services.ts` — service descriptions.
 4. `src/pages/Technologies.tsx` — technologies actually used.
 5. `src/components/Footer.tsx` — replace placeholder social links with official profiles.
@@ -139,3 +138,14 @@ npm run build
 - Added a subtle rotating outline to expanded feature cards and a rounded selected state to the active navigation link.
 
 Run locally with `npm install` followed by `npm run dev`. The product card thumbnails continue to use the existing remote image approach; the new section watermarks do not depend on remote images.
+
+
+## Latest changes (v2)
+
+- Added the Knovia Tech orbital emblem as the brand logo (header, footer, login, favicon). The emblem and wordmark share one centre line.
+- Removed the Projects section, page and data; `/projects` now redirects to Products.
+- Login page shows only the form (Username → Password → Login) with a Register link; `/register` has Username, Email, Password, Confirm. The footer is hidden on both pages. Both forms are front-end only and send/store nothing — connect your auth provider in `src/pages/Login.tsx`.
+- Watermarks keep their artwork and gain animation: rotating orbits with comets, a shine sweeping across the icon, blinking icon, twinkling sparks and a breathing glow.
+- Navigation: staggered entrance, gliding hover pill, drawing underline, header condenses on scroll, staggered mobile menu.
+- New scroll experience: styled scrollbar, animated top progress beam, and a back-to-top button with a live progress ring.
+- All motion respects `prefers-reduced-motion`.

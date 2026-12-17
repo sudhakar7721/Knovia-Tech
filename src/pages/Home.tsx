@@ -1,11 +1,9 @@
-import { ArrowRight, ArrowUpRight, Sparkles, MoveUpRight, Cpu, Boxes, Workflow, Network } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Sparkles, MoveUpRight, Cpu, Boxes, Workflow } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import ProductCard from '../components/ProductCard'
-import ProjectCard from '../components/ProjectCard'
 import { products } from '../data/products'
-import { projects } from '../data/projects'
 import { services } from '../data/services'
 import SectionWatermark from '../components/SectionWatermark'
 
@@ -24,7 +22,6 @@ export default function Home() {
     <section className="section-pad services-preview watermark-section"><SectionWatermark icon={Workflow} label="DESIGN / BUILD / IMPROVE"/><div className="container"><SectionHeading eyebrow="02 / WHAT WE DO" title="Ideas shaped into useful technology." text="A considered mix of design, engineering and analytical thinking."/><div className="service-grid">{services.slice(0,4).map((service, i) => <article className="service-tile" key={service.title}><span className="service-index">0{i+1}</span><service.icon size={26} strokeWidth={1.5}/><h3>{service.title}</h3><p>{service.description}</p><span className="tile-line"/></article>)}</div><Link className="text-link section-link" to="/services">Explore all services <ArrowUpRight size={16}/></Link></div></section>
     <section className="section-pad products-preview watermark-section"><SectionWatermark icon={Boxes} label="DIGITAL PRODUCTS"/><div className="container"><div className="section-row"><SectionHeading eyebrow="03 / OUR PRODUCTS" title="A growing ecosystem of ideas." text="Discover the product concepts and digital experiences taking shape under the Knovia Tech name."/><Link className="button button-outline" to="/products">All products <ArrowUpRight size={17}/></Link></div><div className="product-grid">{products.map(product => <ProductCard key={product.slug} product={product}/>)}</div></div></section>
     <section className="dark-band"><div className="container dark-band-grid"><div><span className="eyebrow">04 / OUR APPROACH</span><h2>Curious by nature.<br/><em>Precise by design.</em></h2></div><div className="dark-band-copy"><p>We believe the best digital work balances ambition with usefulness. Our approach starts with understanding the problem, then shaping a clear and maintainable solution.</p><Link className="button button-cream" to="/about">Our philosophy <ArrowUpRight size={17}/></Link></div><div className="band-stamp"><Sparkles size={22}/><span>BUILT ON<br/>CURIOSITY</span></div></div></section>
-    <section className="section-pad project-preview watermark-section"><SectionWatermark icon={Network} label="IDEAS IN MOTION"/><div className="container"><div className="section-row"><SectionHeading eyebrow="05 / SELECTED PROJECTS" title="Work in progress. Ideas in motion." text="A look at selected project explorations and development work."/><Link className="text-link" to="/projects">View project archive <ArrowUpRight size={16}/></Link></div><div className="project-grid">{projects.map(project => <ProjectCard key={project.slug} project={project}/>)}</div></div></section>
     <section className="tech-ribbon"><div className="container ribbon-inner"><span className="eyebrow">TOOLS WE WORK WITH</span><div><b>Frontend</b><b>Backend</b><b>Data</b><b>Analytics</b><b>Automation</b><b>Cloud</b><b>UI / UX</b></div><Link to="/technologies" aria-label="View technologies"><MoveUpRight/></Link></div></section>
     <section className="cta-section"><div className="container cta-inner"><span className="eyebrow">HAVE AN IDEA?</span><h2>Let's make something<br/><em>meaningful.</em></h2><p>Have a project, a question or an idea you'd like to explore? We'd love to hear from you.</p><Link className="button button-primary" to="/contact">Get in touch <ArrowUpRight size={18}/></Link><span className="cta-watermark">K.</span></div></section>
   </>

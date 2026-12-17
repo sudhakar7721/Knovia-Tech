@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
-const TILT = '.feature-card,.service-tile,.product-card,.project-card,.value-card,.tech-card,.hero-art,.login-card'
+const TILT = '.feature-card,.service-tile,.product-card,.value-card,.tech-card,.hero-art,.login-card'
 
 /** Pointer-driven 3D tilt and light, delegated so every page gets it. */
 export default function Effects() {
