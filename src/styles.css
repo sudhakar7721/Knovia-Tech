@@ -756,3 +756,34 @@ html { scrollbar-width:auto; }
   .watermark-spark { display:none; }
   .nav-indicator,.to-top { transition:none!important; }
 }
+
+
+/* =====================================================================
+   Hero panel: company logo watermark inside the circle (replaces the "K")
+   ===================================================================== */
+.core-logo { clip-path:circle(50%); transform-style:flat; isolation:isolate; position:relative; display:grid; place-items:center; width:230px; height:230px; border-radius:50%; overflow:hidden; background:#000; box-shadow:0 0 0 2px rgba(190,40,70,.55), 0 0 34px rgba(190,30,60,.4), inset 0 0 40px rgba(0,0,0,.6), 0 35px 45px -10px rgba(82,11,29,.5); animation:core-float 6s ease-in-out infinite, logo-glow 3.8s ease-in-out infinite; }
+.core-logo img { width:84%; height:auto; position:relative; z-index:1; animation:logo-breathe 5s ease-in-out infinite, logo-blink 9s ease-in-out infinite; }
+/* light travelling around the rim */
+.core-logo::before { content:""; position:absolute; inset:0; z-index:2; border-radius:50%; background:conic-gradient(from 0deg,transparent 0 62%,rgba(255,120,150,.2) 75%,#ffd0a0 97%,transparent 100%); -webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px)); mask:radial-gradient(circle closest-side,transparent calc(100% - 4px),#000 calc(100% - 3px)); animation:logo-rim 5s linear infinite; pointer-events:none; }
+/* shine sweeping across the logo */
+.core-logo::after { content:""; position:absolute; inset:0; z-index:3; background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.22) 50%,transparent 58%); transform:translateX(-130%); animation:logo-shine-sweep 5.5s ease-in-out 1s infinite; pointer-events:none; }
+.core-ring::before { content:""; position:absolute; top:-5px; left:50%; width:9px; height:9px; margin-left:-4px; border-radius:50%; background:#fff3d6; box-shadow:0 0 10px 3px rgba(190,40,70,.7), 0 0 20px 6px rgba(226,179,108,.5); }
+.ring-b::before { top:auto; bottom:-5px; background:var(--burgundy); box-shadow:0 0 10px 3px rgba(82,11,29,.5); }
+.hero-sweep { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%); transform:translateX(-120%); animation:hero-panel-sweep 8s ease-in-out 2s infinite; }
+.hero-spark { position:absolute; z-index:3; width:6px; height:6px; border-radius:50%; background:#fff3d6; box-shadow:0 0 8px 3px rgba(226,179,108,.85); opacity:0; animation:wm-twinkle 3.4s ease-in-out infinite; pointer-events:none; }
+.hs-1 { top:18%; left:14%; }.hs-2 { top:30%; right:12%; animation-delay:1s; }.hs-3 { bottom:24%; left:22%; animation-delay:1.9s; }.hs-4 { bottom:34%; right:24%; animation-delay:2.6s; }
+@keyframes logo-glow { 0%,100% { box-shadow:0 0 0 2px rgba(190,40,70,.5), 0 0 28px rgba(190,30,60,.3), inset 0 0 40px rgba(0,0,0,.6), 0 35px 45px -10px rgba(82,11,29,.5); } 50% { box-shadow:0 0 0 2px rgba(255,100,130,.85), 0 0 60px rgba(220,40,80,.65), inset 0 0 40px rgba(0,0,0,.6), 0 35px 45px -10px rgba(82,11,29,.5); } }
+@keyframes logo-breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
+@keyframes logo-blink { 0%,44%,54%,100% { opacity:1; filter:brightness(1); } 47% { opacity:.55; filter:brightness(.8); } 50% { opacity:1; filter:brightness(1.35); } }
+@keyframes logo-rim { to { transform:rotate(360deg); } }
+@keyframes logo-shine-sweep { 0% { transform:translateX(-130%); } 45%,100% { transform:translateX(130%); } }
+@keyframes hero-panel-sweep { 0%,35% { transform:translateX(-120%); } 70%,100% { transform:translateX(120%); } }
+@media (max-width:420px) { .core-logo { width:170px; height:170px; } }
+@media (prefers-reduced-motion:reduce) {
+  .core-logo,.core-logo img,.core-logo::before,.core-logo::after,.hero-sweep,.hero-spark { animation:none !important; }
+  .hero-sweep,.hero-spark { display:none; }
+}
+
+/* CTA section: animated project watermark replaces the old static "K." */
+.cta-inner > :not(.section-watermark) { position:relative; z-index:1; }
+.cta-inner > .section-watermark { right:0; }
