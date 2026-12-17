@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import SectionHeading from '../components/SectionHeading'
 import ProductCard from '../components/ProductCard'
-import { products } from '../data/products'
+import { useProducts } from '../hooks/useProducts'
 import { services } from '../data/services'
 import SectionWatermark from '../components/SectionWatermark'
 
 export default function Home() {
+  const { products } = useProducts()
   return <>
     <SEO title="Building Digital Solutions for Tomorrow" description="Knovia Tech transforms innovative ideas into digital experiences through software development, data analytics and emerging technologies."/>
     <section className="hero">

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, ArrowUpRight, LogIn } from 'lucide-react'
+import { Menu, X, ArrowUpRight, LogIn, LogOut, Inbox } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
 import Brand from './Brand'
 import { explore, connect } from '../data/navigation'
 
@@ -11,6 +12,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const { pathname } = useLocation()
+  const { user, logout } = useAuth()
   const closeMenu = () => setOpen(false)
 
   // Header condenses and gains depth after the page starts scrolling.
@@ -53,7 +55,12 @@ export default function Navbar() {
         <Link className="mobile-contact" to="/contact" onClick={closeMenu} style={{ '--i': links.length } as React.CSSProperties}>Let's talk <ArrowUpRight size={16}/></Link>
       </nav>
       <Link className="nav-cta" to="/contact" onClick={closeMenu}>Let's talk <ArrowUpRight size={16}/></Link>
-      <NavLink className="nav-login" to="/login" onClick={closeMenu}><LogIn size={15}/> Sign in</NavLink>
+      {user
+        ? <>
+            {user.role === 'admin' && <NavLink className="nav-login" to="/admin" onClick={closeMenu}><Inbox size={15}/> Enquiries</NavLink>}
+            <button type="button" className="nav-login" title={`Signed in as ${user.username}`} onClick={() => { closeMenu(); void logout() }}><LogOut size={15}/> Sign out</button>
+          </>
+        : <NavLink className="nav-login" to="/login" onClick={closeMenu}><LogIn size={15}/> Sign in</NavLink>}
       <button className={`menu-toggle ${open ? 'is-open' : ''}`} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
     </div>
   </header>

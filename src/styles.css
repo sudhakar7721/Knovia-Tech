@@ -787,3 +787,23 @@ html { scrollbar-width:auto; }
 /* CTA section: animated project watermark replaces the old static "K." */
 .cta-inner > :not(.section-watermark) { position:relative; z-index:1; }
 .cta-inner > .section-watermark { right:0; }
+
+/* ---- Backend-connected UI (auth state, contact form states, admin) ---- */
+button.nav-login { background:transparent; font-family:inherit; cursor:pointer; }
+.hp-field { position:absolute!important; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.field-error { display:block; margin-top:4px; color:#a12a20; font-size:12px; font-weight:600; }
+.form-error a { color:inherit; text-decoration:underline; }
+.login-card .button[disabled],.contact-form .button[disabled] { opacity:.65; cursor:progress; }
+.admin-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 22px; }
+.admin-toolbar button { padding:8px 14px; border:1px solid rgba(82,11,29,.25); border-radius:999px; background:transparent; color:var(--burgundy); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.admin-toolbar button.is-active { background:var(--burgundy); color:#fff; }
+.enquiry-list { display:grid; gap:14px; }
+.enquiry { padding:20px 22px; border:1px solid rgba(82,11,29,.14); border-radius:10px; background:#fffdf9; }
+.enquiry.is-new { border-left:4px solid var(--burgundy); }
+.enquiry header { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:space-between; align-items:baseline; }
+.enquiry h3 { margin:0; font:600 18px Georgia,serif; color:var(--burgundy); }
+.enquiry small { color:#71645d; }
+.enquiry p { margin:12px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.enquiry-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.enquiry-actions button { padding:6px 12px; border:1px solid rgba(82,11,29,.25); border-radius:6px; background:transparent; color:var(--burgundy); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.admin-pager { display:flex; gap:12px; align-items:center; margin-top:22px; }

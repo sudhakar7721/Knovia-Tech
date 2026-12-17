@@ -2,12 +2,70 @@
 
 A responsive React + TypeScript + Vite company website using the selected warm cream, sage and deep burgundy brand palette.
 
+## Full-stack setup (Python backend + MySQL)
+
+```
+knovia-tech/
+├── src/ …            React + TypeScript frontend (Vite)
+└── backend/          Flask API  →  MySQL
+    ├── app/          routes, security, db layer
+    ├── database/     schema.sql, seed.sql
+    ├── scripts/      init_db.py, create_admin.py
+    └── tests/        pytest suite
+```
+
+**1. MySQL** — use any MySQL 8 / MariaDB 10.5+ server, or `docker compose up -d` for a local one (see `docker-compose.yml`).
+If you installed MySQL yourself, create a user once (as root):
+```sql
+CREATE USER 'knovia'@'localhost' IDENTIFIED BY 'change-me';
+GRANT ALL PRIVILEGES ON knovia_tech.* TO 'knovia'@'localhost';
+GRANT CREATE ON *.* TO 'knovia'@'localhost';   -- only needed so init_db.py can create the database; revoke afterwards if you like
+```
+
+**2. Backend** (Python 3.10+) — in PowerShell:
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env        # then edit DB_PASSWORD and SECRET_KEY
+python -m scripts.init_db          # creates database, tables and sample products
+python -m scripts.create_admin --username admin --email you@example.com
+python run.py                      # API on http://127.0.0.1:5000
+```
+(macOS/Linux: `source .venv/bin/activate` and `cp .env.example .env`.)
+
+**3. Frontend** — in a second terminal, from the project root:
+```powershell
+npm install
+npm run dev                        # http://localhost:5173  (proxies /api to Flask)
+```
+Register at `/register`, sign in at `/login`; the admin account sees an **Enquiries** button in the header.
+
+**Run the tests:** `cd backend && python -m pytest`
+
+**One-server production deployment:** `npm run build`, then from `backend/` run `gunicorn -w 3 -b 0.0.0.0:8000 wsgi:app` (Windows: `waitress-serve --port=8000 wsgi:app`) behind HTTPS. Flask serves the built `dist/` site and the API from the same origin. Set `APP_ENV=production`, `COOKIE_SECURE=true`, a strong `SECRET_KEY` and `TRUST_PROXY=true` (if behind a proxy) in `backend/.env`.
+
+### API summary
+| Method | Path | Notes |
+|---|---|---|
+| GET | `/api/health` | database check |
+| POST | `/api/auth/register` · `/login` · `/logout` | cookie session |
+| GET | `/api/auth/me` | current user or `null` |
+| POST | `/api/auth/change-password` | logged-in users |
+| GET | `/api/products` · `/api/products/<slug>` | published products from MySQL |
+| POST | `/api/contact` | stores an enquiry |
+| GET/PATCH | `/api/admin/enquiries[/<id>]` | admin only |
+
+Edit products directly in MySQL (`products`, `product_features`, `product_stack`; set `is_published = 0` to hide one). Re-running `seed.sql` resets the five sample products to the values in that file.
+
 ## Included
 - Home, About, Products, Product detail, Services, Technologies, Careers and Contact pages
 - Responsive navigation and mobile menu
 - Product cards with category/search filters
 - Editable product and service data
-- Contact form validation (opens the visitor's email application; no data is stored)
+- Contact form that saves enquiries to MySQL through the Python API (with a mailto fallback if the server is unreachable)
+- Register / login / logout (secure HttpOnly cookie sessions) and an admin page for viewing enquiries
 - Page titles, descriptions, canonical URL handling, Open Graph metadata
 - Favicon, robots.txt and sitemap.xml
 - Custom 404 page
@@ -52,7 +110,7 @@ The production output is created in `dist/`.
 8. Replace sample Unsplash image URLs with approved company screenshots and optimized assets.
 
 ## Contact form behavior
-The contact form validates fields in the browser and opens a prefilled `mailto:` message to `knoviatech@gmail.com`. It does **not** send mail itself or store enquiries. For a true hosted form, add a trusted form service or a backend endpoint with server-side validation, spam protection and rate limiting. Never place private API keys in frontend code.
+The form validates in the browser and again on the server, then stores the enquiry in the MySQL `enquiries` table (name, email, subject, message, IP, time). Admins read them at `/admin`. Optionally the backend also emails each enquiry to `CONTACT_NOTIFY_TO` if SMTP settings are filled in `backend/.env`. If the server cannot be reached the visitor sees a link to email you directly.
 
 ## Environment configuration
 
@@ -83,13 +141,14 @@ For client-side routes, Vercel's Vite integration generally handles SPA fallback
 Indexing and ranking are controlled by search engines and are not guaranteed.
 
 ## Security and production notes
-- This first version is frontend-only; no login, backend, database or server-side form storage is included.
-- Browser-side validation improves usability but is not a security boundary.
-- HTTPS should be enabled by the hosting provider.
-- If a backend is added, validate all inputs server-side, use parameterized queries/ORM, hash passwords using a modern password hashing algorithm, enforce authorization, rate-limit public endpoints and protect secrets in server-side environment variables.
+- Passwords are hashed with scrypt (Werkzeug); sessions are signed JWTs in an HttpOnly, SameSite=Lax cookie (Secure in production). Roles are always read from the database, never trusted from the token.
+- All SQL uses parameterised queries; every input is validated server-side; request bodies are capped at 64 KB.
+- Login, register and contact endpoints are rate limited per IP (in memory, per process — use a shared store such as Redis if you run many workers).
+- Cross-site POSTs are rejected by an Origin check; JSON-only bodies; security headers set on every response.
+- In production the app refuses to start unless `SECRET_KEY` is long and random and `COOKIE_SECURE=true`.
 - Sample product/project entries are clearly marked as concepts or in development. Update statuses and claims to reflect actual delivery before launch.
 - External images are sample Unsplash URLs. For production, use licensed/owned optimized images and provide suitable alt text.
-- Review legal pages, privacy requirements, social URLs and company details before public launch.
+- Review legal pages, privacy requirements (you now store visitor emails and enquiries), social URLs and company details before public launch.
 
 ## Design palette
 
