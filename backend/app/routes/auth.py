@@ -22,12 +22,23 @@ def register():
     if errors:
         return error("Please correct the highlighted fields.", 422, fields=errors)
     db = get_db()
-    taken = db.one(
-        "SELECT id FROM users WHERE LOWER(username) = LOWER(%s) OR email = %s",
-        (values["username"], values["email"]),
+    # Check each unique field separately so the registration form can explain
+    # exactly why a new account cannot be created (e.g. the admin email already exists).
+    taken_username = db.one(
+        "SELECT id FROM users WHERE LOWER(username) = LOWER(%s)",
+        (values["username"],),
     )
-    if taken:
-        return error("That username or email is already registered.", 409)
+    taken_email = db.one(
+        "SELECT id FROM users WHERE LOWER(email) = LOWER(%s)",
+        (values["email"],),
+    )
+    if taken_username or taken_email:
+        fields = {}
+        if taken_username:
+            fields["username"] = "This username is already registered."
+        if taken_email:
+            fields["email"] = "This email address is already registered. Please log in instead."
+        return error("An account already uses these details. Please correct the highlighted field or log in.", 409, fields=fields)
     try:
         user_id = db.execute(
             "INSERT INTO users (username, email, password_hash) VALUES (%s, %s, %s)",

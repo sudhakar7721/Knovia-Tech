@@ -33,7 +33,12 @@ def test_register_validation_and_duplicates(client, register):
     assert register().status_code == 201
     assert register(email="other@example.com").status_code == 409          # same username
     assert register(username="ALICE", email="x@example.com").status_code == 409  # case-insensitive
-    assert register(username="bob").status_code == 409                      # same email
+    duplicate_email = register(username="bob")
+    assert duplicate_email.status_code == 409                               # same email
+    assert "email" in duplicate_email.json["fields"]
+    duplicate_username = register(username="alice", email="fresh@example.com")
+    assert duplicate_username.status_code == 409
+    assert "username" in duplicate_username.json["fields"]
 
 
 def test_login_failures_are_generic(client, register):

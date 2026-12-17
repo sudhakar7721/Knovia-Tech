@@ -24,8 +24,8 @@ class Config:
 
     DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
     DB_PORT = int(os.getenv("DB_PORT", "3306"))
-    DB_USER = os.getenv("DB_USER", "root")
-    DB_PASSWORD = os.getenv("DB_PASSWORD", "")
+    DB_USER = os.getenv("DB_USER", "knovia")
+    DB_PASSWORD = os.getenv("DB_PASSWORD", "change-me")
     DB_NAME = os.getenv("DB_NAME", "knovia_tech")
 
     JWT_EXPIRES_HOURS = int(os.getenv("JWT_EXPIRES_HOURS", "168"))
@@ -36,7 +36,7 @@ class Config:
         ["http://localhost:5173", "http://127.0.0.1:5173"] if APP_ENV != "production" else []
     )
     TRUST_PROXY = _bool("TRUST_PROXY", False)
-    FRONTEND_DIST = os.getenv("FRONTEND_DIST", "../dist")
+    FRONTEND_DIST = os.getenv("FRONTEND_DIST", "../frontend/dist")
 
     SMTP_HOST = os.getenv("SMTP_HOST", "")
     SMTP_PORT = int(os.getenv("SMTP_PORT", "587") or 587)
